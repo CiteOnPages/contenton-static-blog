@@ -1,0 +1,26 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.name | mdText | safe }}
+
+> {{ site.description | mdText | safe }}
+
+{{ (site.organization.name or site.name) | mdText | safe }}의 블로그입니다. 글마다 쓴 화자와 올린 날짜, 고친 날짜를 밝힙니다.
+
+## 글
+{% for post in collections.blogPosts %}
+- [{{ post.data.title | mdText | safe }}]({{ post.url | abs }}){% if post.data.description %}: {{ post.data.description | mdText | safe }}{% endif %}
+{%- endfor %}
+{%- if speakers | length %}
+
+## 화자
+{% for id, person in speakers %}
+- [{{ person.name | mdText | safe }}]({{ ('/speakers/' ~ id ~ '/') | abs }}){% if person.bio %}: {{ person.bio | mdText | safe }}{% endif %}
+{%- endfor %}
+{%- endif %}
+
+## Optional
+
+- [RSS]({{ '/feed.xml' | abs }})
+- [사이트맵]({{ '/sitemap.xml' | abs }})

@@ -1,0 +1,28 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+  <title>{{ site.name }}</title>
+  <link>{{ '/' | abs }}</link>
+  <description>{{ site.description }}</description>
+  <language>{{ site.language }}</language>
+  <atom:link href="{{ '/feed.xml' | abs }}" rel="self" type="application/rss+xml"/>
+  {%- if collections.blogPosts | length %}
+  <lastBuildDate>{{ collections.blogPosts[0].date | rfc822 }}</lastBuildDate>
+  {%- endif %}
+  {%- for post in collections.blogPosts | head(20) %}
+  <item>
+    <title>{{ post.data.title }}</title>
+    <link>{{ post.url | abs }}</link>
+    <guid isPermaLink="true">{{ post.url | abs }}</guid>
+    <pubDate>{{ post.date | rfc822 }}</pubDate>
+    {%- if post.data.description %}<description>{{ post.data.description }}</description>{% endif %}
+    {%- if speakers and speakers[post.data.speaker] %}<dc:creator>{{ speakers[post.data.speaker].name }}</dc:creator>{% endif %}
+    {%- if post.data.category %}<category>{{ post.data.category }}</category>{% endif %}
+  </item>
+  {%- endfor %}
+</channel>
+</rss>

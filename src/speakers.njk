@@ -1,0 +1,34 @@
+---js
+{
+  layout: "layouts/base.njk",
+  ogType: "profile",
+  pagination: { data: "speakers", size: 1, alias: "speakerId" },
+  permalink: (data) => `/speakers/${data.speakerId}/`,
+  eleventyComputed: {
+    person: (data) => data.speakers?.[data.speakerId],
+    title: (data) => data.person?.name,
+    description: (data) => data.person?.bio || `${data.site.name}의 화자 ${data.person?.name ?? ""}`,
+    image: (data) => data.person?.image || undefined,
+    jsonld: (data) => (data.person ? data.seo.profileLd(data.site, data.speakerId, data.person) : undefined),
+  },
+}
+---
+<article class="profile">
+  <header class="post-header">
+    {%- if person.image %}<img class="avatar" src="{{ person.image }}" alt="" width="96" height="96">{% endif %}
+    <h1>{{ person.name }}</h1>
+    {%- if person.jobTitle %}<p class="meta">{{ person.jobTitle }}</p>{% endif %}
+  </header>
+  {%- if person.bio %}<p class="lead">{{ person.bio }}</p>{% endif %}
+  <h2>쓴 글</h2>
+  {% set posts = collections.blogPosts | bySpeaker(speakerId) %}
+  {%- if posts | length %}
+  <ul class="post-list compact">
+    {%- for post in posts %}
+    <li><a href="{{ post.url }}">{{ post.data.title }}</a> <time datetime="{{ post.date | isoDate }}">{{ post.date | displayDate }}</time></li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p>아직 올린 글이 없습니다.</p>
+  {%- endif %}
+</article>

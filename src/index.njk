@@ -1,0 +1,19 @@
+---js
+{
+  layout: "layouts/base.njk",
+  pagination: { data: "collections.blogPosts", size: 20, alias: "posts", generatePageOnEmptyData: true },
+  permalink: (data) => (data.pagination.pageNumber === 0 ? "/" : `/page/${data.pagination.pageNumber + 1}/`),
+  eleventyComputed: {
+    jsonld: (data) => (data.pagination.pageNumber === 0 ? data.seo.websiteLd(data.site) : undefined),
+  },
+}
+---
+<h1>{{ site.name }}</h1>
+<p class="lead">{{ site.description }}</p>
+{% include "partials/post-list.njk" %}
+{%- if pagination.pages.length > 1 %}
+<nav class="pager" aria-label="페이지">
+  {%- if pagination.href.previous %}<a href="{{ pagination.href.previous }}">이전 글</a>{% endif %}
+  {%- if pagination.href.next %}<a href="{{ pagination.href.next }}">다음 글</a>{% endif %}
+</nav>
+{%- endif %}

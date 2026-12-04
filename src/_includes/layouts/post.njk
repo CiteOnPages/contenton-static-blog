@@ -1,0 +1,35 @@
+---
+layout: layouts/base.njk
+---
+{%- set author = speakers[speaker] if speakers and speaker else null %}
+<article class="post">
+  <header class="post-header">
+    {%- if category %}<p class="category"><a href="/categories/{{ category | termSlug }}/">{{ category }}</a></p>{% endif %}
+    <h1>{{ title }}</h1>
+    <p class="meta">
+      {%- if author %}<a href="/speakers/{{ speaker }}/">{{ author.name }}</a> · {% endif -%}
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | displayDate }}</time>
+      {%- if updated %} · 수정 <time datetime="{{ updated | isoDate }}">{{ updated | displayDate }}</time>{% endif %}
+    </p>
+  </header>
+  {%- if image %}
+  <figure class="cover"><img src="{{ image }}" alt="{{ image_alt or '' }}"></figure>
+  {%- endif %}
+  <div class="post-body">
+{{ content | safe }}
+  </div>
+  {%- if tags | length %}
+  <ul class="tags" aria-label="태그">
+    {%- for tag in tags %}<li><a href="/tags/{{ tag | termSlug }}/">#{{ tag }}</a></li>{% endfor %}
+  </ul>
+  {%- endif %}
+  {%- if author %}
+  <aside class="author" aria-label="화자 소개">
+    {%- if author.image %}<img src="{{ author.image }}" alt="" width="64" height="64">{% endif %}
+    <div>
+      <p class="author-name"><a href="/speakers/{{ speaker }}/">{{ author.name }}</a>{% if author.jobTitle %} · {{ author.jobTitle }}{% endif %}</p>
+      {%- if author.bio %}<p>{{ author.bio }}</p>{% endif %}
+    </div>
+  </aside>
+  {%- endif %}
+</article>

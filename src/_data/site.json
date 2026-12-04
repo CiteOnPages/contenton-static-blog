@@ -1,0 +1,14 @@
+{
+  "url": "https://example.com/",
+  "name": "블로그 이름",
+  "description": "블로그를 한두 문장으로 소개합니다.",
+  "language": "ko",
+  "timezone": "Asia/Seoul",
+  "logo": "",
+  "color": "#1d4ed8",
+  "organization": {
+    "name": "브랜드 이름",
+    "url": "",
+    "sameAs": []
+  }
+}

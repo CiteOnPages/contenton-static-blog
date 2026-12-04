@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- set pageTitle = (title ~ " | " ~ site.name) if title else site.name %}
+{%- set pageDescription = description or site.description %}
+{%- set pageUrl = canonical or (page.url | abs) %}
+{%- set ogImage = image or site.logo %}
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDescription }}">
+<link rel="canonical" href="{{ pageUrl }}">
+<meta property="og:type" content="{{ ogType or 'website' }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ title or site.name }}">
+<meta property="og:description" content="{{ pageDescription }}">
+<meta property="og:url" content="{{ pageUrl }}">
+<meta property="og:locale" content="{{ site.language }}">
+{%- if ogImage %}
+<meta property="og:image" content="{{ ogImage | abs }}">
+{%- if image and image_alt %}<meta property="og:image:alt" content="{{ image_alt }}">{% endif %}
+{%- endif %}
+{%- if ogType == "article" %}
+<meta property="article:published_time" content="{{ page.date | isoDate }}">
+<meta property="article:modified_time" content="{{ (updated or page.date) | isoDate }}">
+{%- endif %}
+<meta name="twitter:card" content="{{ 'summary_large_image' if image else 'summary' }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="{{ '/feed.xml' | abs }}">
+<link rel="stylesheet" href="/assets/site.css">
+<style>:root { --accent: {{ site.color }}; }</style>
+{%- if jsonld %}
+<script type="application/ld+json">{{ jsonld | ldJson | safe }}</script>
+{%- endif %}
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="/">
+      {%- if site.logo %}<img src="{{ site.logo }}" alt="{{ site.name }}" height="32">{% else %}{{ site.name }}{% endif -%}
+    </a>
+    <nav aria-label="사이트">
+      <a href="/">글 목록</a>
+      <a href="/feed.xml">RSS</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+{{ content | safe }}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>{{ site.description }}</p>
+    <p>&copy; {{ site.organization.name or site.name }}</p>
+  </div>
+</footer>
+</body>
+</html>

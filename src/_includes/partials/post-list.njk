@@ -1,0 +1,18 @@
+{%- if posts | length %}
+<ul class="post-list">
+{%- for post in posts %}
+  <li>
+    <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
+    {%- if post.data.description %}<p>{{ post.data.description }}</p>{% endif %}
+    <p class="meta">
+      <time datetime="{{ post.date | isoDate }}">{{ post.date | displayDate }}</time>
+      {%- set author = speakers[post.data.speaker] if speakers and post.data.speaker else null %}
+      {%- if author %} · <a href="/speakers/{{ post.data.speaker }}/">{{ author.name }}</a>{% endif %}
+      {%- if post.data.category %} · <a href="/categories/{{ post.data.category | termSlug }}/">{{ post.data.category }}</a>{% endif %}
+    </p>
+  </li>
+{%- endfor %}
+</ul>
+{%- else %}
+<p>아직 올린 글이 없습니다.</p>
+{%- endif %}

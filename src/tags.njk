@@ -1,0 +1,14 @@
+---js
+{
+  layout: "layouts/base.njk",
+  pagination: { data: "collections.tagList", size: 1, alias: "term" },
+  permalink: (data) => `/tags/${data.term.slug}/`,
+  eleventyComputed: {
+    title: (data) => `태그: ${data.term.name}`,
+    description: (data) => `${data.site.name}의 「${data.term.name}」 태그 글 목록입니다.`,
+  },
+}
+---
+<h1>{{ title }}</h1>
+{% set posts = term.posts %}
+{% include "partials/post-list.njk" %}

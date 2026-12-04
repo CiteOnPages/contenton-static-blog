@@ -1,0 +1,13 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+User-agent: *
+Allow: /
+
+{% for bot in aiCrawlers -%}
+User-agent: {{ bot }}
+{% endfor -%}
+Allow: /
+
+Sitemap: {{ '/sitemap.xml' | abs }}
