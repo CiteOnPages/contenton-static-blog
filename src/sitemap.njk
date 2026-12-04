@@ -7,7 +7,7 @@ eleventyExcludeFromCollections: true
 {%- for item in collections.all %}
   <url>
     <loc>{{ item.url | abs }}</loc>
-    {%- if item.data.contenton_id %}
+    {%- if item.data.contenton_key %}
     <lastmod>{{ (item.data.updated or item.date) | isoDate }}</lastmod>
     {%- endif %}
   </url>
